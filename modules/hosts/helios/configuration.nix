@@ -27,7 +27,7 @@
     networking.networkmanager.enable = true;
 
     networking.firewall.enable = true;
-    networking.firewall.trustedInterfaces = [ "trailscale0" ];
+    networking.firewall.trustedInterfaces = [ "tailscale0" ];
     
     # Tailscale (Remote Access)
     services.tailscale.enable = true;
