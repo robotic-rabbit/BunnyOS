@@ -15,6 +15,14 @@
     boot.loader.systemd-boot.enable = true;
     boot.loader.systemd-boot.configurationLimit = 4; 
     boot.loader.efi.canTouchEfiVariables = true;
+
+
+    zramSwap.enable = true;
+
+    services.logind.settings.Login = {
+      HandleLidSwitch = "ignore";
+      HandleLidSwitchExternalPower = "ignore";
+    }
   
     networking.hostName = "burrow"; # Define your hostname.
     # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
