@@ -16,8 +16,15 @@
     boot.loader.systemd-boot.configurationLimit = 4; 
     boot.loader.efi.canTouchEfiVariables = true;
 
-
     zramSwap.enable = true;
+
+    services.thermald.enable = true;
+    systemd.tmpfiles.rules = [
+      "w /sys/devices/system/cpu/intel_pstate/no_turbo - - - - 1"
+      # can swap this out with
+      # "w /sys/devices/system/cpu/intel_pstate/max_perf_pct - - - - 75"
+    ];
+    
 
     # disabling auto shutdown
     services.logind.settings.Login = {
