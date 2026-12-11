@@ -8,6 +8,7 @@
       self.nixosModules.syncthing
       # self.nixosModules.niri
       inputs.home-manager.nixosModules.home-manager
+      self.nixosModules.minecraft
     ];
 
     nix.settings.experimental-features = [ "nix-command" "flakes" ];
@@ -51,7 +52,11 @@
     networking.firewall.trustedInterfaces = [ "tailscale0" ];
     
     # Tailscale (Remote Access)
-    services.tailscale.enable = true;
+    services.tailscale = {
+      enable = true;
+      openFirewall = true;
+    };
+
   
     # Enable SSH 
     services.openssh.enable = true;
