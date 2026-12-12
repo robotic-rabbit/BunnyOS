@@ -8,9 +8,15 @@
       eula = true;
       openFirewall = true;
 
+      
+      managementSystem.tmux.enable = false;
+      managementSystem.systemd-socket.enable = true;
+
       servers.bunny = {
         enable = true;
-        package = pkgs.fabricServers.fabric-26_1_2;
+        package = pkgs.fabricServers.fabric-26_1_2.override{
+          jre_headless =pkgs.openjdk25_headless;
+        };
         jvmOpts = "-Xms4G -Xmx6G";
 
         serverProperties = {
