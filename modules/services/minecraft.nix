@@ -10,9 +10,7 @@
 
       servers.bunny = {
         enable = true;
-        # Match the version from Step 1 (replace dots with underscores, e.g. fabric-1_21_4 or fabric-26_1_2)
-        # Or just use `pkgs.fabricServers.fabric` for the latest version:
-        package = pkgs.fabricServers.fabric-1_21_4;
+        package = pkgs.fabricServers.fabric-1_26_1_2;
         jvmOpts = "-Xms4G -Xmx6G";
 
         serverProperties = {
