@@ -10,7 +10,7 @@
 
       servers.bunny = {
         enable = true;
-        package = pkgs.fabricServers.fabric-1_26_1_2;
+        package = pkgs.fabricServers.fabric-26_1_2;
         jvmOpts = "-Xms4G -Xmx6G";
 
         serverProperties = {
